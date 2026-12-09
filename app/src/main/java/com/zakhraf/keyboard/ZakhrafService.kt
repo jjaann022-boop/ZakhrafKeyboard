@@ -43,7 +43,8 @@ class ZakhrafService : InputMethodService() {
     private val templates = listOf(
         "✦ ", " ✦", "✦  ✦", "⟡  ⟡",
         "❖  ❖", "☾ ", "💎 ", "👑 ",
-        "✔️ زينة", "☑️ (ديكور)", "✔ مو موثّق 😄", "🔵✔ fake"
+        "✔️ زينة", "☑️ (ديكور)", "✔ مو موثّق 😄", "🔵✔ fake",
+        "🔵✔ (مزيف)", "✔️ (مزيف)", "🔷✔ (مزيف)", "💠 (مزيف)"
     )
 
     private val fontNames = listOf("عادي", "Script", "Fraktur", "Bold Italic", "Mono", "Circled")
