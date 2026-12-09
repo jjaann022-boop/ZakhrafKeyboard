@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,7 +26,19 @@ jobs:
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
 
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk ZakhrafKeyboard.apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: ZakhrafKeyboard-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ZakhrafKeyboard.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" ZakhrafKeyboard.apk \
+            --title "كيبورد الزخارف v1.0.${{ github.run_number }}" \
+            --notes "APK جاهز للتثبيت." \
+            --target "${{ github.sha }}"
