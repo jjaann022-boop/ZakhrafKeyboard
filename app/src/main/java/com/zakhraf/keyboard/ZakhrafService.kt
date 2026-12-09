@@ -131,6 +131,12 @@ class ZakhrafService : InputMethodService() {
         })
         content.addView(top)
 
+        val digits = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        "1234567890".forEach { d ->
+            digits.addView(key(d.toString(), 1f) { currentInputConnection?.commitText(d.toString(), 1) })
+        }
+        content.addView(digits)
+
         rows.forEach { letters ->
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -148,13 +154,9 @@ class ZakhrafService : InputMethodService() {
 
         val mix = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         mix.addView(key(if (upper) "⬆" else "⇧", 1.4f) { upper = !upper; render() })
-        mix.addView(key("0-9", 1.2f) {
-            // أرقام وعلامات شائعة بالأسماء
-            currentInputConnection?.commitText("_", 1)
-        })
-        mix.addView(key(".", 1f) { currentInputConnection?.commitText(".", 1) })
-        mix.addView(key("0", 1f) { currentInputConnection?.commitText("0", 1) })
-        mix.addView(key("2", 1f) { currentInputConnection?.commitText("2", 1) })
+        listOf("_", ".", "-", "@").forEach { s ->
+            mix.addView(key(s, 1f) { currentInputConnection?.commitText(s, 1) })
+        }
         content.addView(mix)
         content.addView(bottomRow())
     }
